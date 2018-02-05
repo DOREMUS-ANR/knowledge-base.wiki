@@ -75,3 +75,69 @@ rdf_loader_run ();
 cl_exec('checkpoint');
 rdfs_rule_set('mus','http://data.doremus.org/ontology');
 ```
+
+### Upload commons
+
+1. In `data` directory, download [SKOS](https://www.w3.org/2009/08/skos-reference/skos.rdf) 
+2. Load it and set inferences
+```
+docker exec -it virtuoso_doremus bash
+/usr/local/virtuoso-opensource/bin/isql-v
+ld_dir ('/data', 'skos.rdf', 'http://data.doremus.org/commons');
+rdfs_rule_set('mus','http://data.doremus.org/commons');
+```
+
+### Upload vocabularies
+1. In `data` directory, download the knowledge base 
+```
+git clone https://github.com/DOREMUS-ANR/knowledge-base.git
+```
+2. Load vocabularies + other base files
+```
+docker exec -it virtuoso_doremus bash
+/usr/local/virtuoso-opensource/bin/isql-v
+ld_dir ('/data/knowledge-base/vocabularies', '*.ttl', 'http://data.doremus.org/vocabulary');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir ('/data/knowledge-base/data/', 'organization.ttl', 'http://data.doremus.org/commons');
+rdf_loader_run ();
+
+ld_dir ('/data/knowledge-base/data/isni', '*.ttl', 'http://data.doremus.org/bnf');
+rdf_loader_run ();
+cl_exec('checkpoint');
+```
+
+## Load data of BnF
+
+1. In `data`, `mkdir bnf`
+2. Unzip
+```
+gunzip < knowledge-base/data/bnf/bnf.works.1.tar.gz | tar xvf -
+gunzip < knowledge-base/data/bnf/bnf.works.2.tar.gz | tar xvf -
+gunzip < knowledge-base/data/bnf/bnf.persons.tar.gz | tar xvf -
+```
+3. Load data - [long version]()
+```
+ld_dir_all ('/data/bnf/u1, '*.ttl', 'http://data.doremus.org/bnf');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/u2, '*.ttl', 'http://data.doremus.org/bnf');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/p, '*.ttl', 'http://data.doremus.org/bnf');
+rdf_loader_run ();
+cl_exec('checkpoint');
+```
+
+## Load data of Philharmonie
+
+1. In `data`, `mkdir pp`
+2. Unzip
+```
+gunzip < knowledge-base/data/philharmonie/pp.works.tar.gz | tar xvf -
+gunzip < knowledge-base/data/philharmonie/pp.concerts.tar.gz | tar xvf -
+```
+3. Load data
+
+## Load data of Itema3
