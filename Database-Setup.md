@@ -6,6 +6,8 @@ We will use [Docker](https://www.docker.com/what-docker).
 
 ### DB installation
 
+> In case this procedure has already been followed, execute **DB Reset** instead.
+
 1. Build a virtuoso container as dependency (we use (jplu/virtuoso)[https://github.com/jplu/docker-virtuoso]):
 ```
 docker build -t jplu/virtuoso github.com/jplu/docker-virtuoso`
@@ -19,4 +21,57 @@ docker build -t jplu/virtuoso github.com/jplu/docker-virtuoso`
 4. Create an instance of Virtuoso for DOREMUS
 ```
 docker run -d -p 8888:1111 -p 8870:8890 --restart=unless-stopped -e "USER=semantic" -e "ID=1000" --privileged=true -v /var/docker/virtuoso/doremus/data:/data -v /var/docker/virtuoso/doremus/config:/config --name virtuoso_doremus jplu/virtuoso
+```
+
+5. Go on [Conductor](http://data.doremus.org/conductor/), login, then `System Admin` > `Packages` and install `fct`.
+
+6. Create graphs and set prefixex
+```sparql
+docker exec -it virtuoso_doremus bash
+/usr/local/virtuoso-opensource/bin/isql-v
+SPARQL CREATE GRAPH <http://data.doremus.org/ontology> ;
+SPARQL CREATE GRAPH <http://data.doremus.org/vocabulary> ;
+SPARQL CREATE GRAPH <http://data.doremus.org/bnf> ;
+SPARQL CREATE GRAPH <http://data.doremus.org/philharmonie> ;
+SPARQL CREATE GRAPH <http://data.doremus.org/euterpe> ;
+SPARQL CREATE GRAPH <http://data.doremus.org/redomi> ;
+SPARQL CREATE GRAPH <http://data.doremus.org/itema3> ;
+DB.DBA.XML_SET_NS_DECL ('prov', 'http://www.w3.org/ns/prov#', 2);
+DB.DBA.XML_SET_NS_DECL ('mus', 'http://data.doremus.org/ontology/#', 2);
+DB.DBA.XML_SET_NS_DECL ('efrbroo', 'http://erlangen-crm.org/efrbroo/', 2);
+DB.DBA.XML_SET_NS_DECL ('ecrm', 'http://erlangen-crm.org/current/', 2);
+DB.DBA.XML_SET_NS_DECL ('doremus', 'http://data.doremus.org/', 2);
+DB.DBA.XML_SET_NS_DECL ('modsrdf', 'http://www.loc.gov/standards/mods/rdf/v1/#', 2);
+DB.DBA.XML_SET_NS_DECL ('dcat', 'http://www.w3.org/ns/dcat#', 2);
+DB.DBA.XML_SET_NS_DECL ('time', 'http://www.w3.org/2006/time#', 2);
+```
+
+### DB reset
+
+If I want to reset the database without installing it again, I can execute:
+```sparql
+docker exec -it virtuoso_doremus bash
+/usr/local/virtuoso-opensource/bin/isql-v
+SPARQL CLEAR GRAPH <http://data.doremus.org/ontology> ;
+SPARQL CLEAR GRAPH <http://data.doremus.org/vocabulary> ;
+SPARQL CLEAR GRAPH <http://data.doremus.org/bnf> ;
+SPARQL CLEAR GRAPH <http://data.doremus.org/philharmonie> ;
+SPARQL CLEAR GRAPH <http://data.doremus.org/euterpe> ;
+SPARQL CLEAR GRAPH <http://data.doremus.org/redomi> ;
+SPARQL CLEAR GRAPH <http://data.doremus.org/itema3> ;
+```
+### Upload ontology
+
+1. In `data` directory, download the ontology 
+```
+git clone https://github.com/DOREMUS-ANR/doremus-ontology.git
+```
+2. Load it and set inferences
+```
+docker exec -it virtuoso_doremus bash
+/usr/local/virtuoso-opensource/bin/isql-v
+ld_dir ('/data/doremus-ontology', '*.*', 'http://data.doremus.org/ontology');
+rdf_loader_run ();
+cl_exec('checkpoint');
+rdfs_rule_set('mus','http://data.doremus.org/ontology');
 ```
