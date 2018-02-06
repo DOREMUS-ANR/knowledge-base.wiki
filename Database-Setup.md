@@ -46,6 +46,7 @@ DB.DBA.XML_SET_NS_DECL ('dcat', 'http://www.w3.org/ns/dcat#', 2);
 DB.DBA.XML_SET_NS_DECL ('time', 'http://www.w3.org/2006/time#', 2);
 DB.DBA.XML_SET_NS_DECL ('schema', 'http://schema.org', 2);
 ```
+7. Execute the script for URI dereferencing [here](https://github.com/DOREMUS-ANR/knowledge-base/blob/master/app/vhost/all.sql)
 
 ### DB reset
 
