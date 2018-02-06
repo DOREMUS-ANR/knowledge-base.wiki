@@ -149,3 +149,26 @@ cl_exec('checkpoint');
 ```
 
 ## Load data of Itema3
+1. In `data`, `mkdir itema3`
+2. Unzip
+```
+gunzip < knowledge-base/data/itema3/itema3.item.tar.gz | tar xvf -
+gunzip < knowledge-base/data/itema3/itema3.person.tar.gz | tar xvf -
+gunzip < knowledge-base/data/itema3/itema3.organization.tar.gz | tar xvf -
+gunzip < knowledge-base/data/itema3/itema3.place.tar.gz | tar xvf -
+```
+3. Load data  - [long version](z---Bulk-load-Itema3)
+```
+ld_dir_all ('/data/itema3/item', '*.ttl', 'http://data.doremus.org/itema3');           
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/itema3/place', '*.ttl', 'http://data.doremus.org/itema3');           
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/itema3/organization', '*.*', 'http://data.doremus.org/itema3');           
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/itema3/person', '*.ttl', 'http://data.doremus.org/itema3');           
+rdf_loader_run ();
+cl_exec('checkpoint');
+```
