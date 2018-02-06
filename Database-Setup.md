@@ -117,7 +117,7 @@ gunzip < knowledge-base/data/bnf/bnf.works.1.tar.gz | tar xvf -
 gunzip < knowledge-base/data/bnf/bnf.works.2.tar.gz | tar xvf -
 gunzip < knowledge-base/data/bnf/bnf.persons.tar.gz | tar xvf -
 ```
-3. Load data - [long version]()
+3. Load data - [long version](z---Bulk-load-BnF)
 ```
 ld_dir_all ('/data/bnf/u1, '*.ttl', 'http://data.doremus.org/bnf');
 rdf_loader_run ();
@@ -138,6 +138,14 @@ cl_exec('checkpoint');
 gunzip < knowledge-base/data/philharmonie/pp.works.tar.gz | tar xvf -
 gunzip < knowledge-base/data/philharmonie/pp.concerts.tar.gz | tar xvf -
 ```
-3. Load data
+3. Load data  - [long version](z---Bulk-load-Philha)
+```
+ld_dir_all ('/data/pp/u, '*.ttl', 'http://data.doremus.org/philharmonie');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/pp/c, '*.ttl', 'http://data.doremus.org/euterpe');
+rdf_loader_run ();
+cl_exec('checkpoint');
+```
 
 ## Load data of Itema3
