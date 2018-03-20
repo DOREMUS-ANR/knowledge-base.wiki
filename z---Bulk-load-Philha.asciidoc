@@ -1,8 +1,8 @@
 ```
-ld_dir_all ('/data/pp/0', '*.ttl', 'http://data.doremus.org/philharmonie');
+ld_dir_all ('/data/pp/u/0', '*.ttl', 'http://data.doremus.org/philharmonie');
 rdf_loader_run ();
 cl_exec('checkpoint');
-ld_dir_all ('/data/pp/1', '*.ttl', 'http://data.doremus.org/philharmonie');
+ld_dir_all ('/data/pp/u/1', '*.ttl', 'http://data.doremus.org/philharmonie');
 rdf_loader_run ();
 cl_exec('checkpoint');
 
