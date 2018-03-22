@@ -21,4 +21,18 @@ cl_exec('checkpoint');
 ld_dir_all ('/data/pp/c/3', '*.ttl', 'http://data.doremus.org/philharmonie');
 rdf_loader_run ();
 cl_exec('checkpoint');
+
+ld_dir_all ('/data/euterpe/0', '*.ttl', 'http://data.doremus.org/euterpe');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/euterpe/1', '*.ttl', 'http://data.doremus.org/euterpe');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/euterpe/2', '*.ttl', 'http://data.doremus.org/euterpe');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/euterpe/3', '*.ttl', 'http://data.doremus.org/euterpe');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
 ```
