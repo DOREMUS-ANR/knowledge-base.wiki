@@ -432,5 +432,166 @@ cl_exec('checkpoint');
 
 ld_dir_all ('/data/bnf/c/43', '*.ttl', 'http://data.doremus.org/bnfbib');
 rdf_loader_run ();
-cl_exec('checkpoint');"
+cl_exec('checkpoint');
+
+
+
+
+
+ld_dir_all ('/data/bnf/g/0', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/1', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/2', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/3', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/4', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/5', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/6', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/7', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/8', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/9', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/10', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/11', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/12', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/13', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/14', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/15', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/16', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/17', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/18', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/19', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+ld_dir_all ('/data/bnf/g/20', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/21', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/22', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/23', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/24', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/25', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/26', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/27', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/28', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/29', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/30', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/31', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/32', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/33', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/34', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/35', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/36', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/37', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/38', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/39', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/40', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/41', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/42', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
+ld_dir_all ('/data/bnf/g/43', '*.ttl', 'http://data.doremus.org/bnfbib');
+rdf_loader_run ();
+cl_exec('checkpoint');
+
 ```
