@@ -3,7 +3,7 @@ ld_dir ('/data/knowledge-base/data/diabolo', '*.ttl', 'http://data.doremus.org/d
 rdf_loader_run ();     
 cl_exec('checkpoint');
 
-ld_dir_all ('/data/diabolo/place/geonames', '*.ttl', 'http://data.doremus.org/diabolo');  
+ld_dir_all ('/data/diabolo/place/geonames', '*.rdf', 'http://data.doremus.org/diabolo');  
 rdf_loader_run ();     
 cl_exec('checkpoint');         
 ld_dir_all ('/data/diabolo/place/p', '*.ttl', 'http://data.doremus.org/diabolo');  
